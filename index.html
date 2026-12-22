@@ -3,312 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>管理部智慧營運專用入口網 | Corporate Management Portal</title>
-<link rel="icon" href="https://lh3.googleusercontent.com/d/1LE-JxvPaJfwPYc40pIaYRfxxjhsav-kJ" type="image/png">
-<link rel="preconnect" href="https://lh3.googleusercontent.com">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<title>管理部入口網</title>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Segoe UI",system-ui,sans-serif;
-  color:#1e293b;min-height:100vh;display:flex;flex-direction:column;
-  background:
-    radial-gradient(900px 600px at 15% 10%,rgba(180,215,255,.65),transparent 70%),
-    radial-gradient(900px 600px at 85% 35%,rgba(220,200,255,.5),transparent 70%),
-    radial-gradient(900px 600px at 70% 95%,rgba(167,243,208,.5),transparent 70%),
-    #f0f4f9;
-  background-attachment:fixed;
-}
-a{color:inherit;text-decoration:none}
-::selection{background:#0ea5e9;color:#fff}
-
-/* Header */
-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);border-bottom:1px solid #e2e8f0;box-shadow:0 4px 16px rgba(0,40,90,.05)}
-.header-in{max-width:80rem;margin:0 auto;padding:0 1.5rem;height:5rem;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:1rem}
-.logo-box{padding:.375rem;border-radius:.75rem;background:#fff;border:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-.logo-box img{height:2.5rem;width:auto;display:block}
-.brand small{display:block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:#0284c7;font-weight:600}
-.brand h1{font-size:1.1rem;font-weight:700;color:#0f172a;display:flex;align-items:center;gap:.5rem}
-.ver{font-size:.625rem;font-weight:500;padding:.1rem .5rem;border-radius:999px;background:rgba(14,165,233,.1);color:#0284c7;border:1px solid rgba(14,165,233,.25)}
-.clock{display:flex;align-items:center;gap:.5rem;padding:.375rem .75rem;border-radius:999px;background:#fff;border:1px solid #e2e8f0;font-size:.75rem;font-family:Consolas,monospace;font-weight:600;color:#334155}
-.dot{width:8px;height:8px;border-radius:50%;background:#10b981}
-
-/* Hero */
-.hero{max-width:80rem;margin:0 auto;width:100%;padding:3.5rem 1.5rem 2.5rem;text-align:center}
-.pill{display:inline-flex;align-items:center;gap:.5rem;padding:.375rem 1rem;border-radius:999px;background:#fff;border:1px solid #93c5fd;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:1.5rem;font-size:.75rem;font-weight:600;letter-spacing:.05em;color:#334155;text-transform:uppercase}
-.pill i{color:#0284c7;font-size:.7rem}
-.hero h2{font-size:clamp(1.9rem,5vw,3.75rem);font-weight:800;line-height:1.2;margin-bottom:1.25rem}
-.aurora{
-  background:linear-gradient(90deg,#0f172a,#0284c7,#4f46e5,#0284c7,#0f172a);
-  background-size:300% 100%;
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-  animation:aurora 10s linear infinite;
-}
-@keyframes aurora{to{background-position:300% 50%}}
-.sub{max-width:42rem;margin:0 auto 2rem;color:#475569;font-weight:500;line-height:1.7}
-.search{max-width:36rem;margin:0 auto 1rem;position:relative}
-.search .ico{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#94a3b8}
-.search input{width:100%;padding:.9rem 2.5rem .9rem 2.75rem;border-radius:1rem;border:1px solid #e2e8f0;background:#fff;font:inherit;font-size:.9rem;color:#0f172a;box-shadow:0 8px 24px rgba(0,40,90,.08);outline:none}
-.search input:focus{border-color:#0ea5e9;box-shadow:0 0 0 3px rgba(14,165,233,.25)}
-.search button{position:absolute;right:.75rem;top:50%;transform:translateY(-50%);border:0;background:none;color:#94a3b8;cursor:pointer;font-size:1rem;display:none}
-.search button:hover{color:#334155}
-
-/* Main */
-main{flex:1;max-width:80rem;margin:0 auto;width:100%;padding:0 1.5rem 4rem}
-.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid #e2e8f0}
-.tabs{position:relative;display:flex;flex-wrap:wrap;gap:.25rem;padding:.375rem;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid #e2e8f0;box-shadow:0 4px 16px rgba(0,0,0,.05)}
-.tab{border:0;background:transparent;font:inherit;font-size:.9rem;font-weight:600;color:#475569;height:2.5rem;padding:0 1.25rem;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
-.tab:hover{color:#0f172a;background:#f1f5f9}
-.tab.active{background:linear-gradient(#fff,#f1f5f9);color:#0369a1;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.1),inset 0 0 0 1px #cbd5e1}
-.hint{font-size:.75rem;font-weight:500;color:#64748b}
-
-/* Cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem}
-.card{
-  --accent:#0284c7;
-  display:flex;flex-direction:column;overflow:hidden;
-  background:rgba(255,255,255,.92);border:1px solid #fff;border-radius:1rem;padding:1rem;
-  box-shadow:0 10px 25px -8px rgba(0,40,90,.12);
-  cursor:pointer;text-align:center;font:inherit;color:inherit;
-  transition:transform .15s ease-out,box-shadow .25s,border-color .25s;
-  will-change:transform;
-}
-.card:hover,.card:focus-visible{box-shadow:0 16px 32px -10px rgba(0,40,90,.25);border-color:var(--accent);outline:none}
-.thumb{margin:-1rem -1rem 0;aspect-ratio:1/1;overflow:hidden;background:#e2e8f0}
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s ease-out}
-.card:hover .thumb img{transform:scale(1.1)}
-.card h3{flex:1;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:1.25rem .25rem .5rem;font-size:1.25rem;font-weight:700;color:#0f172a;transition:color .25s}
-.card h3 i{font-size:.75rem;color:#94a3b8;transition:color .25s}
-.card:hover h3,.card:hover h3 i{color:var(--accent)}
-.empty{display:none;text-align:center;padding:4rem 1rem;background:rgba(255,255,255,.9);border-radius:1rem;margin-top:1rem}
-.empty h4{font-size:1.1rem;color:#0f172a;margin-bottom:.25rem}
-.empty p{font-size:.75rem;color:#64748b;font-weight:500}
-
-/* Footer */
-footer{background:rgba(255,255,255,.94);border-top:1px solid #e2e8f0;padding:2rem 1.5rem;margin-top:auto}
-.foot-in{max-width:80rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;font-size:.75rem;font-weight:500;color:#475569}
-.foot-in .l,.foot-in .r{display:flex;align-items:center;gap:.75rem 1.5rem;flex-wrap:wrap}
-.foot-in img{height:1.5rem;opacity:.8}
-
-/* Toast */
-.toast{position:fixed;right:1.5rem;bottom:1.5rem;z-index:50;padding:.75rem 1.25rem;border-radius:.75rem;background:#0f172a;color:#fff;font-size:.75rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;pointer-events:none}
-.toast.show{opacity:1;transform:none}
-
-@media (max-width:640px){
-  .clock{display:none}
-  .hint{display:none}
-  .tab{padding:0 .9rem;font-size:.85rem}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f0f4f9;font-family:"Microsoft JhengHei",sans-serif}
+form{background:#fff;padding:2rem;border-radius:1rem;box-shadow:0 10px 30px rgba(0,40,90,.12);width:min(320px,85vw);text-align:center}
+input,button{box-sizing:border-box;width:100%;padding:.8rem;border-radius:.6rem;font:inherit;margin-top:.8rem}
+input{border:1px solid #cbd5e1}
+button{border:0;background:#0284c7;color:#fff;font-weight:700;cursor:pointer}
+p{color:#e11d48;font-size:.85rem;min-height:1.2em;margin:.8rem 0 0}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="header-in">
-    <div class="brand">
-      <div class="logo-box"><img src="https://lh3.googleusercontent.com/d/1LE-JxvPaJfwPYc40pIaYRfxxjhsav-kJ" alt="Company Logo" onerror="this.onerror=null;this.style.display='none'"></div>
-      <div>
-        <small>Enterprise Operations</small>
-        <h1>管理部專用系統入口網 <span class="ver">v1.0</span></h1>
-      </div>
-    </div>
-    <div class="clock"><span class="dot"></span><span id="current-time">00:00:00</span></div>
+<form id="f">
+  <h2>請輸入密碼</h2>
+  <input id="pw" type="password" required autofocus>
+  <button id="btn">進入</button>
+  <p id="msg"></p>
+  <small style="color:#64748b">本系統會記錄進入時間與 IP</small>
+  <div style="margin-top:.8rem;font-size:.8rem;color:#334155;line-height:1.7">
+    <div>您的 IP:<b id="ip">查詢中…</b></div>
+    <div>進入時間:<b id="time"></b></div>
   </div>
-</header>
-
-<section class="hero">
-  <div class="pill"><i class="fa-solid fa-shield-halved"></i>ADMINISTRATION DEPARTMENT PORTAL</div>
-  <h2><span class="aurora">智慧化行政</span><br><span class="aurora">管理部智慧營運平台</span></h2>
-  <p class="sub">整合管理部跨領域數位工具,一鍵即刻連結。</p>
-  <div class="search">
-    <i class="fa-solid fa-magnifying-glass ico"></i>
-    <input type="text" id="search-input" placeholder="搜尋系統名稱、關鍵字或功能(例如:翻譯、加班、制服...)" autocomplete="off">
-    <button id="clear-search" type="button" aria-label="清除搜尋"><i class="fa-solid fa-circle-xmark"></i></button>
-  </div>
-</section>
-
-<main>
-  <div class="toolbar">
-    <div class="tabs" id="category-filters">
-      <button class="tab active" data-cat="all" type="button">全部系統 (12)</button>
-      <button class="tab" data-cat="hr" type="button">人事與考勤</button>
-      <button class="tab" data-cat="ai" type="button">AI 智慧翻譯</button>
-      <button class="tab" data-cat="governance" type="button">風控與資產</button>
-      <button class="tab" data-cat="admin" type="button">行政與會議</button>
-    </div>
-    <div class="hint"><i class="fa-solid fa-arrow-pointer"></i> 點擊卡片直接開啟外連系統</div>
-  </div>
-
-  <div id="systems-grid" class="grid"></div>
-
-  <div id="no-results" class="empty">
-    <h4>未找到符合的系統</h4>
-    <p>請嘗試更換關鍵字或點擊「全部系統」重設篩選條件。</p>
-  </div>
-</main>
-
-<footer>
-  <div class="foot-in">
-    <div class="l">
-      <img src="https://lh3.googleusercontent.com/d/1LE-JxvPaJfwPYc40pIaYRfxxjhsav-kJ" alt="Logo" onerror="this.style.display='none'">
-      <span>© <span id="copyright-year">2026</span> 管理部 Management Department. All Rights Reserved.</span>
-    </div>
-    <div class="r">
-      <span><i class="fa-solid fa-lock" style="color:#0284c7"></i> SSL 256-Bit 加密通道</span>
-      <span><i class="fa-solid fa-server" style="color:#059669"></i> 服務狀態: 正常連線</span>
-    </div>
-  </div>
-</footer>
-
-<div id="toast" class="toast"></div>
-
+</form>
 <script>
 (function () {
-  'use strict';
-
-  var IMG = 'https://lh3.googleusercontent.com/d/';
-  var PLACEHOLDER_IMG = '1scCMKGSE-dqH6giFYSVSXA3Rj41olL1f';
-
-  // 12 個系統(連結與原本完全相同)
-  var SYSTEMS = [
-    { cat:'hr', name:'員工制服尺寸登記系統', url:'https://janny0831.github.io/GHG/', img:'1kau0KVCqaoqcL8CvN-O2UvXQvkaHlBA2', color:'#0ea5e9', kw:'員工 制服 尺寸 登記 服裝 申請' },
-    { cat:'ai', name:'AI 自動翻譯機', url:'https://gemini.google.com/share/74668868320d', img:'1HPjpiWRLSlZkUKVe3Gf66v4dvoxNoLaw', color:'#9333ea', kw:'ai 自動 翻譯 多國 語言 機器 gemini' },
-    { cat:'ai', name:'管理部外籍工作翻譯機', url:'https://janny0831.github.io/Krai-Mon/', img:'1fenZLpocZ4M7m5DDyFy5YA1j7yqaVEFq', color:'#059669', kw:'外籍 工作 翻譯 機 移工 越語 印尼 泰語 krai mon' },
-    { cat:'hr', name:'管理部外籍加班單', url:'https://janny0831.github.io/OT/', img:'1UTuPwm0y-Eh4h2tAxxo4P_e8VuN4vej6', color:'#d97706', kw:'外籍 加班 單 考勤 出勤 移工 ot' },
-    { cat:'ai', name:'內容資料文字優化', url:'https://share.gemini.google/O0Jb5iJAG20A', img:'1clv8pis_sQdEtVaykzHOES_VGYomnkg9', color:'#db2777', kw:'內容 資料 文字 優化 文案 潤飾 公文 gemini' },
-    { cat:'governance', name:'風險與機會問卷系統', url:'https://janny0831.github.io/TCFD/', img:'1v6Q3cRlY577Tbkg-Jwy6qrhpB_UZ-yxP', color:'#2563eb', kw:'風險 機會 問卷 系統 評估 稽核 esg tcfd' },
-    { cat:'governance', name:'保管品管理系統', url:'https://janny0831.github.io/LINDAWU/', img:'1XoSzmcmmkwom7mg8G9dydu6w7AWehasE', color:'#0d9488', kw:'保管品 管理 系統 資產 物品 借用 lindawu' },
-    { cat:'governance', name:'風險與機會問卷名冊', url:'https://janny0831.github.io/TCFD-register/', img:'1uzkt8kzKFg1fcQsE3A7IVkOSXEN_SDkR', color:'#4f46e5', kw:'風險 機會 問卷 名冊 tcfd 名單 登記' },
-    { cat:'admin', name:'分機查詢系統', url:'https://janny0831.github.io/phone/', img:'1Sf21e0KEqTvCNS-5CZC8PS26BDo_0cSM', color:'#0284c7', kw:'分機 電話 通訊錄 查詢 聯絡 phone' },
-    { cat:'admin', name:'掛號包裹登記系統', url:'https://janny0831.github.io/Registered-Parcel/', img:'1fQjSfHWL_n1mkdM8WwrJlJ0-THs8u18T', color:'#e11d48', kw:'掛號 包裹 郵件 收發 登記 信件 parcel' },
-    { cat:'governance', name:'員工通勤填寫系統', url:'https://janny0831.github.io/GHG-people/', img:'1-JM-TMo9Nskjxj5GhpejnkfCaw57DUtj', color:'#059669', kw:'員工 通勤 填寫 交通工具 距離 區公所 範疇3 溫室氣體 ghg' },
-    { cat:'admin', name:'新系統規劃中', url:'', img:PLACEHOLDER_IMG, color:'#0891b2', kw:'新系統 規劃中 敬請期待' }
-  ];
-
-  var grid = document.getElementById('systems-grid');
-  var noResults = document.getElementById('no-results');
-  var input = document.getElementById('search-input');
-  var clearBtn = document.getElementById('clear-search');
-  var tabsBox = document.getElementById('category-filters');
-  var currentCat = 'all';
-  var fineHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches &&
-                  !window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-  // ---- 建立卡片 ----
-  var frag = document.createDocumentFragment();
-  SYSTEMS.forEach(function (s, i) {
-    var isLink = !!s.url;
-    var card = document.createElement(isLink ? 'a' : 'button');
-    card.className = 'card';
-    card.style.setProperty('--accent', s.color);
-    card.dataset.cat = s.cat;
-    card.dataset.search = (s.name + ' ' + s.kw).toLowerCase();
-    if (isLink) {
-      card.href = s.url;
-      card.target = '_blank';
-      card.rel = 'noopener noreferrer';
-    } else {
-      card.type = 'button';
-      card.addEventListener('click', function () { showToast('「' + s.name + '」尚在規劃中,敬請期待'); });
-    }
-
-    var thumb = document.createElement('div');
-    thumb.className = 'thumb';
-    var img = document.createElement('img');
-    img.alt = s.name;
-    img.decoding = 'async';
-    img.loading = i < 4 ? 'eager' : 'lazy';
-    var tried = false;
-    img.addEventListener('error', function () {
-      if (!tried) { tried = true; img.src = IMG + s.img; }   // 縮圖失敗 → 退回原圖
-      else { thumb.style.display = 'none'; }
-    });
-    img.src = IMG + s.img + '=w600';                           // 請求縮圖,大幅減少流量
-    thumb.appendChild(img);
-
-    var h3 = document.createElement('h3');
-    h3.appendChild(document.createTextNode(s.name));
-    var ic = document.createElement('i');
-    ic.className = 'fa-solid fa-arrow-up-right-from-square';
-    h3.appendChild(ic);
-
-    card.appendChild(thumb);
-    card.appendChild(h3);
-    frag.appendChild(card);
-
-    // 輕量 3D 傾斜(僅滑鼠裝置,rAF 節流)
-    if (fineHover) {
-      var raf = 0, ex = 0, ey = 0;
-      card.addEventListener('mousemove', function (e) {
-        ex = e.clientX; ey = e.clientY;
-        if (raf) return;
-        raf = requestAnimationFrame(function () {
-          raf = 0;
-          var r = card.getBoundingClientRect();
-          var rx = ((ey - r.top) / r.height - 0.5) * -6;
-          var ry = ((ex - r.left) / r.width - 0.5) * 6;
-          card.style.transform = 'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-        });
-      });
-      card.addEventListener('mouseleave', function () {
-        if (raf) { cancelAnimationFrame(raf); raf = 0; }
-        card.style.transform = '';
-      });
-    }
-  });
-  grid.appendChild(frag);
-
-  var cards = Array.prototype.slice.call(grid.children);
-
-  // ---- 搜尋 + 分類(合併判斷)----
-  function applyFilter() {
-    var q = input.value.toLowerCase().trim();
-    var visible = 0;
-    cards.forEach(function (c) {
-      var ok = (currentCat === 'all' || c.dataset.cat === currentCat) &&
-               (q === '' || c.dataset.search.indexOf(q) !== -1);
-      c.style.display = ok ? '' : 'none';
-      if (ok) visible++;
-    });
-    noResults.style.display = visible === 0 ? 'block' : 'none';
-    clearBtn.style.display = q ? 'block' : 'none';
+  var API = 'https://script.google.com/macros/s/AKfycbzWLI2oQacb8Yel6zVTLQVhJbO9jJXRMC_pe4K8R1SfoR2N53f7QHem4hP_3NVBQdTf/exec';
+  var f = document.getElementById('f'), pw = document.getElementById('pw'),
+      btn = document.getElementById('btn'), msg = document.getElementById('msg');
+  function send(data) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(data) });
   }
 
-  input.addEventListener('input', applyFilter);
-  clearBtn.addEventListener('click', function () { input.value = ''; applyFilter(); input.focus(); });
-  tabsBox.addEventListener('click', function (e) {
-    var btn = e.target.closest('.tab');
-    if (!btn) return;
-    currentCat = btn.dataset.cat;
-    Array.prototype.forEach.call(tabsBox.children, function (b) { b.classList.toggle('active', b === btn); });
-    applyFilter();
+  // 查詢 IP(最多等 4 秒),一打開網頁就先記一筆
+  var ipReady = Promise.race([
+    fetch('https://api.ipify.org?format=json').then(function (r) { return r.json(); })
+      .then(function (d) { return d.ip; }),
+    new Promise(function (ok) { setTimeout(function () { ok(''); }, 4000); })
+  ]).catch(function () { return ''; });
+
+  document.getElementById('time').textContent =
+    new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false });
+
+  ipReady.then(function (ip) {
+    document.getElementById('ip').textContent = ip || '查不到';
+    return send({ action: 'visit', ip: ip, ua: navigator.userAgent });
+  }).catch(function () {});
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    btn.disabled = true; btn.textContent = '驗證中…'; msg.textContent = '';
+    ipReady
+      .then(function (ip) { return send({ password: pw.value, ip: ip, ua: navigator.userAgent }); })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.ok) throw new Error(d.msg);
+        document.open(); document.write(d.html); document.close();
+      })
+      .catch(function (err) {
+        msg.textContent = err instanceof TypeError || err instanceof SyntaxError ? '連線失敗,請稍後再試' : err.message;
+        btn.disabled = false; btn.textContent = '進入';
+      });
   });
-
-  // ---- Toast ----
-  var toastEl = document.getElementById('toast'), toastTimer;
-  function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2500);
-  }
-
-  // ---- 時鐘(分頁隱藏時暫停)----
-  var timeEl = document.getElementById('current-time'), clockTimer;
-  function tick() { timeEl.textContent = new Date().toLocaleTimeString('zh-TW', { hour12: false }); }
-  function startClock() { tick(); clearInterval(clockTimer); clockTimer = setInterval(tick, 1000); }
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) clearInterval(clockTimer); else startClock();
-  });
-  startClock();
-
-  document.getElementById('copyright-year').textContent = new Date().getFullYear();
 })();
 </script>
 </body>
