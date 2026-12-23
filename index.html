@@ -11,6 +11,9 @@ input,button{box-sizing:border-box;width:100%;padding:.8rem;border-radius:.6rem;
 input{border:1px solid #cbd5e1}
 button{border:0;background:#0284c7;color:#fff;font-weight:700;cursor:pointer}
 p{color:#e11d48;font-size:.85rem;min-height:1.2em;margin:.8rem 0 0}
+#portalLogoutBar{position:fixed;right:1rem;bottom:1rem;z-index:999999;display:flex;gap:.5rem;font-family:"Microsoft JhengHei",sans-serif}
+#portalLogoutBar button{width:auto;margin:0;padding:.5rem .9rem;font-size:.75rem;border-radius:.5rem;border:0;background:#64748b;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#portalLogoutBar button:hover{background:#475569}
 </style>
 </head>
 <body>
@@ -30,9 +33,63 @@ p{color:#e11d48;font-size:.85rem;min-height:1.2em;margin:.8rem 0 0}
   var API = 'https://script.google.com/macros/s/AKfycbzWLI2oQacb8Yel6zVTLQVhJbO9jJXRMC_pe4K8R1SfoR2N53f7QHem4hP_3NVBQdTf/exec';
   var f = document.getElementById('f'), pw = document.getElementById('pw'),
       btn = document.getElementById('btn'), msg = document.getElementById('msg');
+
   function send(data) {
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify(data) });
+  }
+
+  function getDeviceId() {
+    var id = localStorage.getItem('portalDeviceId');
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+           ('xxxxxxxxyxxxx'.replace(/[xy]/g, function (c) {
+             var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+             return v.toString(16);
+           }) + Date.now());
+      localStorage.setItem('portalDeviceId', id);
+    }
+    return id;
+  }
+
+  function injectLogoutBar() {
+    try {
+      if (document.getElementById('portalLogoutBar')) return;
+      var bar = document.createElement('div');
+      bar.id = 'portalLogoutBar';
+      bar.innerHTML =
+        '<button id="portalLogoutBtn" type="button">登出</button>' +
+        '<button id="portalLogoutAllBtn" type="button">登出所有裝置</button>';
+      document.body.appendChild(bar);
+      document.getElementById('portalLogoutBtn').addEventListener('click', function () {
+        localStorage.removeItem('portalToken');
+        location.reload();
+      });
+      document.getElementById('portalLogoutAllBtn').addEventListener('click', function () {
+        if (!confirm('確定要讓所有裝置都要重新輸入密碼嗎?')) return;
+        var ipText = (document.getElementById('ip') || {}).textContent || '';
+        send({
+          action: 'logoutAll',
+          token: localStorage.getItem('portalToken'),
+          deviceId: getDeviceId(),
+          ip: ipText,
+          ua: navigator.userAgent
+        })
+          .then(function () {
+            localStorage.removeItem('portalToken');
+            location.reload();
+          })
+          .catch(function () {
+            localStorage.removeItem('portalToken');
+            location.reload();
+          });
+      });
+    } catch (e) {}
+  }
+
+  function renderPage(html) {
+    document.open(); document.write(html); document.close();
+    injectLogoutBar();
   }
 
   // 查詢 IP(最多等 4 秒),一打開網頁就先記一筆
@@ -50,15 +107,29 @@ p{color:#e11d48;font-size:.85rem;min-height:1.2em;margin:.8rem 0 0}
     return send({ action: 'visit', ip: ip, ua: navigator.userAgent });
   }).catch(function () {});
 
+  // 有記住的裝置權杖 → 先試著免密碼進入
+  var savedToken = localStorage.getItem('portalToken');
+  if (savedToken) {
+    send({ action: 'checkToken', token: savedToken, deviceId: getDeviceId() })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.ok) { renderPage(d.html); }
+        else if (!d.busy) { localStorage.removeItem('portalToken'); }
+        // busy 代表系統暫時忙碌,不代表 token 失效,保留 token 讓密碼表單照常顯示,使用者可以重試
+      })
+      .catch(function () {});
+  }
+
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     btn.disabled = true; btn.textContent = '驗證中…'; msg.textContent = '';
     ipReady
-      .then(function (ip) { return send({ password: pw.value, ip: ip, ua: navigator.userAgent }); })
+      .then(function (ip) { return send({ password: pw.value, ip: ip, ua: navigator.userAgent, deviceId: getDeviceId() }); })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d.ok) throw new Error(d.msg);
-        document.open(); document.write(d.html); document.close();
+        if (d.token) localStorage.setItem('portalToken', d.token);
+        renderPage(d.html);
       })
       .catch(function (err) {
         msg.textContent = err instanceof TypeError || err instanceof SyntaxError ? '連線失敗,請稍後再試' : err.message;
